@@ -47,6 +47,7 @@
             "title": "FORM TYPE",
             "description": "",
             "enum": [
+                "SB17",
                 "SB21B",
                 "SB30B"
             ],
@@ -303,6 +304,49 @@
                 "FIELD_FORM_ASSOCIATION": "F3 | F3X | F3P | F3L"
             }
         },
+        "election_code": {
+            "title": "ELECTION CODE",
+            "description": "",
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 1,
+            "maxLength": 5,
+            "pattern": "^[GPRSCEO]\\d{4}$",
+            "examples": [
+                "P2012"
+            ],
+            "fec_spec": {
+                "FIELD_DESCRIPTION": "ELECTION CODE",
+                "TYPE": "A/N-5",
+                "REQUIRED": "X (error)",
+                "SAMPLE_DATA": "P2012",
+                "VALUE_REFERENCE": "G,P,O[YYYY]",
+                "RULE_REFERENCE": "Values: [G|P|R|S|C|E|O]+Year{YYYY}",
+                "FIELD_FORM_ASSOCIATION": "F3 | F3P"
+            }
+        },
+        "election_other_description": {
+            "title": "ELECTION OTHER DESCRIPTION",
+            "description": "",
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 0,
+            "maxLength": 20,
+            "pattern": "^[ -~]{0,20}$",
+            "fec_spec": {
+                "FIELD_DESCRIPTION": "ELECTION OTHER DESCRIPTION",
+                "TYPE": "A/N-20",
+                "REQUIRED": "X (conditional error)",
+                "SAMPLE_DATA": null,
+                "VALUE_REFERENCE": null,
+                "RULE_REFERENCE": "Req if Item Election Code = O",
+                "FIELD_FORM_ASSOCIATION": "F3 | F3P"
+            }
+        },
         "expenditure_date": {
             "title": "EXPENDITURE DATE",
             "description": "",
@@ -513,11 +557,7 @@
             "if": {
                 "properties": {
                     "transaction_type_identifier": {
-                        "enum": [
-                            "PAC_IN_KIND_OUT",
-                            "PARTY_IN_KIND_OUT",
-                            "IN_KIND_TRANSFER_OUT"
-                        ]
+                        "const": "IN_KIND_TRANSFER_OUT"
                     }
                 },
                 "required": [
@@ -547,6 +587,87 @@
                 "properties": {
                     "form_type": {
                         "const": "SB30B"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "transaction_type_identifier": {
+                        "enum": [
+                            "PAC_IN_KIND_OUT",
+                            "PARTY_IN_KIND_OUT"
+                        ]
+                    },
+                    "report_type": {
+                        "const": "F3X"
+                    }
+                },
+                "required": [
+                    "transaction_type_identifier",
+                    "report_type"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "form_type": {
+                        "const": "SB21B"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "transaction_type_identifier": {
+                        "enum": [
+                            "PAC_IN_KIND_OUT",
+                            "PARTY_IN_KIND_OUT"
+                        ]
+                    },
+                    "report_type": {
+                        "const": "F3"
+                    }
+                },
+                "required": [
+                    "transaction_type_identifier",
+                    "report_type"
+                ]
+            },
+            "then": {
+                "required": [
+                    "election_code"
+                ],
+                "properties": {
+                    "election_code": {
+                        "type": "string"
+                    },
+                    "form_type": {
+                        "const": "SB17"
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "election_code": {
+                        "pattern": "^O\\d{4}$",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "election_code"
+                ]
+            },
+            "then": {
+                "required": [
+                    "election_other_description"
+                ],
+                "properties": {
+                    "election_other_description": {
+                        "type": "string"
                     }
                 }
             }
