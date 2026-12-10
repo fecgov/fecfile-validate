@@ -292,6 +292,49 @@
                 "FIELD_FORM_ASSOCIATION": null
             }
         },
+        "election_code": {
+            "title": "ELECTION CODE",
+            "description": "",
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 1,
+            "maxLength": 5,
+            "pattern": "^[GPRSCEO]\\d{4}$",
+            "examples": [
+                "P2012"
+            ],
+            "fec_spec": {
+                "FIELD_DESCRIPTION": "ELECTION CODE",
+                "TYPE": "A/N-5",
+                "REQUIRED": "X (error)",
+                "SAMPLE_DATA": "P2012",
+                "VALUE_REFERENCE": "G,P,O[YYYY]",
+                "RULE_REFERENCE": "Values: [G|P|R|S|C|E|O]+Year{YYYY}",
+                "FIELD_FORM_ASSOCIATION": "F3 | F3P"
+            }
+        },
+        "election_other_description": {
+            "title": "ELECTION OTHER DESCRIPTION",
+            "description": "",
+            "type": [
+                "string",
+                "null"
+            ],
+            "minLength": 0,
+            "maxLength": 20,
+            "pattern": "^[ -~]{0,20}$",
+            "fec_spec": {
+                "FIELD_DESCRIPTION": "ELECTION OTHER DESCRIPTION",
+                "TYPE": "A/N-20",
+                "REQUIRED": "X (conditional error)",
+                "SAMPLE_DATA": null,
+                "VALUE_REFERENCE": null,
+                "RULE_REFERENCE": "Req if Item Election Code = O",
+                "FIELD_FORM_ASSOCIATION": "F3 | F3P"
+            }
+        },
         "contribution_date": {
             "title": "CONTRIBUTION DATE",
             "description": "",
@@ -372,7 +415,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 100,
-            "pattern": "^(JF Memo: [ -~]{0,30} \\(Partnership attributions do not meet itemization threshold\\)|JF Memo: [ -~]{0,52} \\(See Partnership Attribution\\(s\\) below\\))$",
+            "pattern": "^(See Partnership Attribution\\(s\\) below|Partnership attributions do not meet itemization threshold\\.|JF Memo: [ -~]{0,30} \\(Partnership attributions do not meet itemization threshold\\)|JF Memo: [ -~]{0,52} \\(See Partnership Attribution\\(s\\) below\\))$",
             "fec_spec": {
                 "FIELD_DESCRIPTION": "CONTRIBUTION PURPOSE DESCRIPTION",
                 "TYPE": "A/N-100",
@@ -438,5 +481,58 @@
                 "RULE_REFERENCE": null
             }
         }
-    }
+    },
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "report_type": {
+                        "const": "F3"
+                    }
+                },
+                "required": [
+                    "report_type"
+                ]
+            },
+            "then": {
+                "required": [
+                    "election_code"
+                ],
+                "properties": {
+                    "election_code": {
+                        "type": "string"
+                    },
+                    "contribution_purpose_descrip": {
+                        "enum": [
+                            "See Partnership Attribution(s) below",
+                            "Partnership attributions do not meet itemization threshold."
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "election_code": {
+                        "pattern": "^O\\d{4}$",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "election_code"
+                ]
+            },
+            "then": {
+                "required": [
+                    "election_other_description"
+                ],
+                "properties": {
+                    "election_other_description": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    ]
 }
