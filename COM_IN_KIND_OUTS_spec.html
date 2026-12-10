@@ -26,7 +26,7 @@
 <td>[ SB21B, SB30B ]</td>
 <td>If Transaction type is PAC_IN_KIND_OUT or PARTY_IN_KIND_OUT or IN_KIND_TRANSFER_OUT, then Form Type is SB21B; If Transaction type is IN_KIND_TRANSFER_FEA_OUT, then Form Type is SB30B</td>
 <td></td>
-<td><ul><li>FORM_TYPE = 'SB21B' if TRANSACTION_TYPE_IDENTIFIER one of ['PAC_IN_KIND_OUT', 'PARTY_IN_KIND_OUT', 'IN_KIND_TRANSFER_OUT']</li><li>FORM_TYPE = 'SB30B' if TRANSACTION_TYPE_IDENTIFIER equals IN_KIND_TRANSFER_FEA_OUT</li><li>REQUIRED</li><li>must be one of: ['SB21B', 'SB30B']</li></td>
+<td><ul><li>FORM_TYPE = 'SB21B' if TRANSACTION_TYPE_IDENTIFIER equals IN_KIND_TRANSFER_OUT</li><li>FORM_TYPE = 'SB30B' if TRANSACTION_TYPE_IDENTIFIER equals IN_KIND_TRANSFER_FEA_OUT</li><li>FORM_TYPE = 'SB21B' if TRANSACTION_TYPE_IDENTIFIER one of ['PAC_IN_KIND_OUT', 'PARTY_IN_KIND_OUT'] & REPORT_TYPE equals F3X</li><li>FORM_TYPE = 'SB17' if TRANSACTION_TYPE_IDENTIFIER one of ['PAC_IN_KIND_OUT', 'PARTY_IN_KIND_OUT'] & REPORT_TYPE equals F3</li><li>REQUIRED</li><li>must be one of: ['SB17', 'SB21B', 'SB30B']</li></td>
 </tr>
 <tr>
 <td>FILER COMMITTEE ID NUMBER</td>
@@ -147,6 +147,26 @@
 <td>Auto-generated from associated Schedule A IN_KIND receipt</td>
 <td>F3 | F3X | F3P | F3L</td>
 <td><ul><li>REQUIRED</li><li>type: string</li><li>min length: 1</li><li>max length: 9</li><li>regex: ^[ -~]{0,9}$</li></td>
+</tr>
+<tr>
+<td>ELECTION CODE</td>
+<td>A/N-5</td>
+<td>X (error)</td>
+<td>P2012</td>
+<td>G,P,O[YYYY]</td>
+<td>Values: [G|P|R|S|C|E|O]+Year{YYYY}</td>
+<td>F3 | F3P</td>
+<td><ul><li>REQUIRED if TRANSACTION_TYPE_IDENTIFIER one of ['PAC_IN_KIND_OUT', 'PARTY_IN_KIND_OUT'] & REPORT_TYPE equals F3</li><li>type: ['string', 'null']</li><li>min length: 1</li><li>max length: 5</li><li>regex: ^[GPRSCEO]\d{4}$</li></td>
+</tr>
+<tr>
+<td>ELECTION OTHER DESCRIPTION</td>
+<td>A/N-20</td>
+<td>X (conditional error)</td>
+<td></td>
+<td></td>
+<td>Req if Item Election Code = O</td>
+<td>F3 | F3P</td>
+<td><ul><li>REQUIRED if ELECTION_CODE matches regex: ^O\d{4}$</li><li>type: ['string', 'null']</li><li>min length: 0</li><li>max length: 20</li><li>regex: ^[ -~]{0,20}$</li></td>
 </tr>
 <tr>
 <td>EXPENDITURE DATE</td>
