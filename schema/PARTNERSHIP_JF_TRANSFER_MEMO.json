@@ -415,7 +415,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 100,
-            "pattern": "^(See Partnership Attribution\\(s\\) below|Partnership attributions do not meet itemization threshold\\.|JF Memo: [ -~]{0,30} \\(Partnership attributions do not meet itemization threshold\\)|JF Memo: [ -~]{0,52} \\(See Partnership Attribution\\(s\\) below\\))$",
+            "pattern": "^(See Partnership Attribution\\(s\\) below|Partnership attributions do not meet itemization threshold|JF Memo: [ -~]{0,30} \\(Partnership attributions do not meet itemization threshold\\)|JF Memo: [ -~]{0,52} \\(See Partnership Attribution\\(s\\) below\\))$",
             "fec_spec": {
                 "FIELD_DESCRIPTION": "CONTRIBUTION PURPOSE DESCRIPTION",
                 "TYPE": "A/N-100",
@@ -505,7 +505,7 @@
                     "contribution_purpose_descrip": {
                         "enum": [
                             "See Partnership Attribution(s) below",
-                            "Partnership attributions do not meet itemization threshold."
+                            "Partnership attributions do not meet itemization threshold"
                         ]
                     }
                 }

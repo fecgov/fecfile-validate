@@ -25,7 +25,7 @@ const perfectPartnershipMemo: any = {
   contribution_aggregate: 1500,
   aggregation_group: "GENERAL",
   contribution_purpose_descrip:
-    "Partnership attributions do not meet itemization threshold.",
+    "Partnership attributions do not meet itemization threshold",
   memo_code: true,
   memo_text_description: null,
 };
