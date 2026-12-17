@@ -3,7 +3,7 @@
   "$id": "https://github.com/fecgov/fecfile-validate/blob/main/schema/PARTY_PAC_REFUNDS.json",
   "version": "8.3.0.1",
   "title": "FEC Party Pac Refunds",
-  "description": "SCHEDULE B - Refund of Party Contribution (Line 28b), Refund of Party Contribution - Void (Line 28b), Refund of PAC Contribution (F3X Line 28c / F3 Line 20c), Refund of PAC Contribution - Void (F3X Line 28c / F3 Line 20c)",
+  "description": "SCHEDULE B - Refund of Party Contribution (F3X/F3P Line 28b / F3 Line 20b), Refund of Party Contribution - Void (F3X/F3P Line 28b / F3 Line 20b), Refund of PAC Contribution (F3X/F3P Line 28c / F3 Line 20c), Refund of PAC Contribution - Void (F3X/F3P Line 28c / F3 Line 20c)",
   "type": "object",
   "required": [
     "form_type",
@@ -41,15 +41,15 @@
     "form_type": {
       "title": "FORM TYPE",
       "description": "",
-      "enum": ["SB20C", "SB28B", "SB28C"],
+      "enum": ["SB20B", "SB20C", "SB28B", "SB28C"],
       "examples": ["SB28B"],
       "fec_spec": {
         "FIELD_DESCRIPTION": "FORM TYPE",
         "TYPE": "A/N-8",
         "REQUIRED": "X (error)",
         "SAMPLE_DATA": "SB28B",
-        "VALUE_REFERENCE": "[ SB20C | SB28B | SB28C ]",
-        "RULE_REFERENCE": "If Transaction Type = REFUND_PARTY_CONTRIBUTION or REFUND_PARTY_CONTRIBUTION_VOID Then Form Type is SB28B. If Transaction Type = REFUND_PAC_CONTRIBUTION or REFUND_PAC_CONTRIBUTION_VOID Then Form Type is SB28C (F3X) or SB20C (F3)",
+        "VALUE_REFERENCE": "[ SB20B | SB20C | SB28B | SB28C ]",
+        "RULE_REFERENCE": "If Transaction Type = REFUND_PARTY_CONTRIBUTION or REFUND_PARTY_CONTRIBUTION_VOID Then Form Type is SB28B (F3X/F3P) or SB20B (F3). If Transaction Type = REFUND_PAC_CONTRIBUTION or REFUND_PAC_CONTRIBUTION_VOID Then Form Type is SB28C (F3X/F3P) or SB20C (F3)",
         "FIELD_FORM_ASSOCIATION": "F3 | F3X | F3P | F3L"
       }
     },
@@ -487,14 +487,35 @@
     {
       "if": {
         "properties": {
+          "report_type": {
+            "const": "F3"
+          }
+        },
+        "required": ["report_type"]
+      },
+      "then": {
+        "required": ["election_code"],
+        "properties": {
+          "election_code": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
           "transaction_type_identifier": {
             "enum": [
               "REFUND_PARTY_CONTRIBUTION",
               "REFUND_PARTY_CONTRIBUTION_VOID"
             ]
+          },
+          "report_type": {
+            "enum": ["F3X", "F3P"]
           }
         },
-        "required": ["transaction_type_identifier"]
+        "required": ["transaction_type_identifier", "report_type"]
       },
       "then": {
         "properties": {
@@ -508,10 +529,33 @@
       "if": {
         "properties": {
           "transaction_type_identifier": {
+            "enum": [
+              "REFUND_PARTY_CONTRIBUTION",
+              "REFUND_PARTY_CONTRIBUTION_VOID"
+            ]
+          },
+          "report_type": {
+            "const": "F3"
+          }
+        },
+        "required": ["transaction_type_identifier", "report_type"]
+      },
+      "then": {
+        "properties": {
+          "form_type": {
+            "const": "SB20B"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "transaction_type_identifier": {
             "enum": ["REFUND_PAC_CONTRIBUTION", "REFUND_PAC_CONTRIBUTION_VOID"]
           },
           "report_type": {
-            "const": "F3X"
+            "enum": ["F3X", "F3P"]
           }
         },
         "required": ["transaction_type_identifier", "report_type"]
@@ -537,11 +581,7 @@
         "required": ["transaction_type_identifier", "report_type"]
       },
       "then": {
-        "required": ["election_code"],
         "properties": {
-          "election_code": {
-            "type": "string"
-          },
           "form_type": {
             "const": "SB20C"
           }
