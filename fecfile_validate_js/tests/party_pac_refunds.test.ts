@@ -166,7 +166,37 @@ Deno.test({
 });
 
 Deno.test({
-  name: "F3X REFUND_PAC_CONTRIBUTION and VOID keep SB28C and optional election/purpose",
+  name: "F3 REFUND_PARTY_CONTRIBUTION_VOID requires expenditure_purpose_descrip to be 'Void'",
+  fn: async () => {
+    const basePartyRefundVoidF3 = {
+      ...basePacRefundVoidF3,
+      form_type: "SB28B",
+      transaction_type_identifier: "REFUND_PARTY_CONTRIBUTION_VOID",
+    };
+    assertEquals(await validate(schema, basePartyRefundVoidF3), []);
+
+    const resultNull = await validate(schema, {
+      ...basePartyRefundVoidF3,
+      expenditure_purpose_descrip: null,
+    });
+    assertEquals(
+      resultNull.some((error) => error.path === "expenditure_purpose_descrip"),
+      true,
+    );
+
+    const resultOther = await validate(schema, {
+      ...basePartyRefundVoidF3,
+      expenditure_purpose_descrip: "Custom text",
+    });
+    assertEquals(
+      resultOther.some((error) => error.path === "expenditure_purpose_descrip"),
+      true,
+    );
+  },
+});
+
+Deno.test({
+  name: "F3X REFUND_PAC_CONTRIBUTION keeps SB28C and optional election/purpose; VOID requires 'Void'",
   fn: async () => {
     const f3xRefund = {
       ...basePacRefundF3,
@@ -182,15 +212,49 @@ Deno.test({
       ...f3xRefund,
       transaction_type_identifier: "REFUND_PAC_CONTRIBUTION_VOID",
       expenditure_amount: -100,
-      expenditure_purpose_descrip: null,
+      expenditure_purpose_descrip: "Void",
     };
     assertEquals(await validate(schema, f3xVoid), []);
+
+    const f3xVoidNullPurpose = {
+      ...f3xVoid,
+      expenditure_purpose_descrip: null,
+    };
+    assertEquals(
+      (await validate(schema, f3xVoidNullPurpose)).some(
+        (e) => e.path === "expenditure_purpose_descrip",
+      ),
+      true,
+    );
 
     const f3xVoidCustomPurpose = {
       ...f3xVoid,
       expenditure_purpose_descrip: "Custom reason",
     };
-    assertEquals(await validate(schema, f3xVoidCustomPurpose), []);
+    assertEquals(
+      (await validate(schema, f3xVoidCustomPurpose)).some(
+        (e) => e.path === "expenditure_purpose_descrip",
+      ),
+      true,
+    );
+
+    const f3xPartyVoid = {
+      ...f3xVoid,
+      form_type: "SB28B",
+      transaction_type_identifier: "REFUND_PARTY_CONTRIBUTION_VOID",
+    };
+    assertEquals(await validate(schema, f3xPartyVoid), []);
+
+    const f3xPartyVoidNullPurpose = {
+      ...f3xPartyVoid,
+      expenditure_purpose_descrip: null,
+    };
+    assertEquals(
+      (await validate(schema, f3xPartyVoidNullPurpose)).some(
+        (e) => e.path === "expenditure_purpose_descrip",
+      ),
+      true,
+    );
 
     const f3xWrongForm = {
       ...f3xRefund,

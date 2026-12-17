@@ -551,28 +551,6 @@
     {
       "if": {
         "properties": {
-          "transaction_type_identifier": {
-            "const": "REFUND_PAC_CONTRIBUTION_VOID"
-          },
-          "report_type": {
-            "const": "F3"
-          }
-        },
-        "required": ["transaction_type_identifier", "report_type"]
-      },
-      "then": {
-        "required": ["expenditure_purpose_descrip"],
-        "properties": {
-          "expenditure_purpose_descrip": {
-            "type": "string",
-            "const": "Void"
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
           "election_code": {
             "pattern": "^O\\d{4}$",
             "type": "string"
@@ -603,10 +581,15 @@
         "required": ["transaction_type_identifier"]
       },
       "then": {
+        "required": ["expenditure_purpose_descrip"],
         "properties": {
           "expenditure_amount": {
             "type": "number",
             "exclusiveMaximum": 0
+          },
+          "expenditure_purpose_descrip": {
+            "type": "string",
+            "const": "Void"
           }
         }
       }
