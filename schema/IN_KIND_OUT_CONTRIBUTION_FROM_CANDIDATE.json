@@ -13,13 +13,14 @@
         "back_reference_sched_name",
         "transaction_id",
         "entity_type",
+        "payee_last_name",
+        "payee_first_name",
         "payee_street_1",
         "payee_city",
         "payee_state",
         "payee_zip",
         "expenditure_date",
         "expenditure_amount",
-        "aggregate_amount",
         "aggregation_group",
         "expenditure_purpose_descrip",
         "beneficiary_candidate_fec_id",
@@ -170,6 +171,46 @@
                 "SAMPLE_DATA": "CAN",
                 "VALUE_REFERENCE": "CAN only",
                 "RULE_REFERENCE": "CAN only",
+                "FIELD_FORM_ASSOCIATION": null
+            }
+        },
+        "payee_last_name": {
+            "title": "PAYEE LAST NAME",
+            "description": "",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "pattern": "^[ -~]{0,30}$",
+            "examples": [
+                "Smith"
+            ],
+            "fec_spec": {
+                "FIELD_DESCRIPTION": "PAYEE LAST NAME",
+                "TYPE": "A/N-30",
+                "REQUIRED": "X (error)",
+                "SAMPLE_DATA": "Smith",
+                "VALUE_REFERENCE": null,
+                "RULE_REFERENCE": "Auto-generated from associated SA11D transaction",
+                "FIELD_FORM_ASSOCIATION": null
+            }
+        },
+        "payee_first_name": {
+            "title": "PAYEE FIRST NAME",
+            "description": "",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[ -~]{0,20}$",
+            "examples": [
+                "Alex"
+            ],
+            "fec_spec": {
+                "FIELD_DESCRIPTION": "PAYEE FIRST NAME",
+                "TYPE": "A/N-20",
+                "REQUIRED": "X (error)",
+                "SAMPLE_DATA": "Alex",
+                "VALUE_REFERENCE": null,
+                "RULE_REFERENCE": "Auto-generated from associated SA11D transaction",
                 "FIELD_FORM_ASSOCIATION": null
             }
         },
@@ -390,14 +431,14 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 100,
-            "pattern": "^Candidate In-kind: [ -~]{1,100}$",
+            "pattern": "^Candidate In-kind: [ -~]{1,69} \\(See below\\)$|^Candidate In-kind: [ -~]{1,32} \\(Memo entries do not meet itemization threshold\\)$",
             "fec_spec": {
                 "FIELD_DESCRIPTION": "EXPENDITURE PURPOSE DESCRIPTION",
                 "TYPE": "A/N-100",
                 "REQUIRED": "X (error)",
                 "SAMPLE_DATA": null,
                 "VALUE_REFERENCE": null,
-                "RULE_REFERENCE": "Auto-generated from associated IN_KIND_RECEIPT ",
+                "RULE_REFERENCE": "Generated from the associated SA11D purpose text, with a suffix indicating memo itemization status.",
                 "FIELD_FORM_ASSOCIATION": null
             }
         },
@@ -521,7 +562,7 @@
             "title": "BENEFICIARY CANDIDATE LAST NAME",
             "description": "",
             "type": "string",
-            "minLength": 0,
+            "minLength": 1,
             "maxLength": 30,
             "pattern": "^[ -~]{0,30}$",
             "fec_spec": {
@@ -538,7 +579,7 @@
             "title": "BENEFICIARY CANDIDATE FIRST NAME",
             "description": "",
             "type": "string",
-            "minLength": 0,
+            "minLength": 1,
             "maxLength": 20,
             "pattern": "^[ -~]{0,20}$",
             "fec_spec": {
