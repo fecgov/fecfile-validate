@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head><title>F6</title><link rel="stylesheet" href="spec_table.css"></head><body><table><caption>Specification for F6</caption><tr>
+<th>FIELD DESCRIPTION</th>
+<th>TYPE</th>
+<th>REQUIRED</th>
+<th>SAMPLE DATA</th>
+<th>VALUE REFERENCE</th>
+<th>RULE REFERENCE</th>
+<th>FIELD FORM ASSOCIATION</th>
+<th>VALIDATION RULES</th>
+</tr>
+<tr>
+<td>FORM TYPE</td>
+<td>A/N-8</td>
+<td>X (error)</td>
+<td>F6N</td>
+<td>F6+[N|A]</td>
+<td></td>
+<td></td>
+<td><ul><li>REQUIRED</li><li>type: string</li><li>min length: 0</li><li>max length: 8</li><li>regex: ^[ -~]{0,8}$</li></td>
+</tr>
+<tr>
+<td>FILER COMMITTEE ID NUMBER</td>
+<td>A/N-9</td>
+<td>X (error)</td>
+<td>C00123456</td>
+<td></td>
+<td>this is the ID of the Committee Account the report/transaction is associated with</td>
+<td></td>
+<td><ul><li>REQUIRED</li><li>type: string</li><li>min length: 0</li><li>max length: 9</li><li>regex: ^[ -~]{0,9}$</li></td>
+</tr>
+<tr>
+<td>ORIGINAL AMENDMENT DATE</td>
+<td>NUM-8</td>
+<td>X (error if Form Type=F6A)</td>
+<td>20120729</td>
+<td>YYYYMMDD</td>
+<td>Use the POSTed Filed on Date of Original (1st) F6 being amended.</td>
+<td></td>
+<td><ul><li>REQUIRED if FORM_TYPE equals F6A</li><li>type: ['string', 'null']</li><li>min length: 10</li><li>regex: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$</li></td>
+</tr>
+<tr>
+<td>COMMITTEE NAME</td>
+<td>A/N-200</td>
+<td>X (error)</td>
+<td>Friends of Pat</td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>REQUIRED</li><li>type: string</li><li>min length: 0</li><li>max length: 200</li><li>regex: ^[ -~]{0,200}$</li></td>
+</tr>
+<tr>
+<td>STREET  1</td>
+<td>A/N-34</td>
+<td>X (warning)</td>
+<td>123 Sycamore St</td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 34</li><li>regex: ^[ -~]{0,34}$</li></td>
+</tr>
+<tr>
+<td>STREET  2</td>
+<td>A/N-34</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 34</li><li>regex: ^[ -~]{0,34}$</li></td>
+</tr>
+<tr>
+<td>CITY</td>
+<td>A/N-30</td>
+<td>X (warning)</td>
+<td>Anytown</td>
+<td></td>
+<td>Edit: ST</td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 30</li><li>regex: ^[ -~]{0,30}$</li></td>
+</tr>
+<tr>
+<td>STATE</td>
+<td>A/N-2</td>
+<td>X (warning)</td>
+<td>FL</td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 2</li><li>regex: ^[ -~]{0,2}$</li></td>
+</tr>
+<tr>
+<td>ZIP</td>
+<td>A/N-9</td>
+<td>X (warning)</td>
+<td>33034</td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 9</li><li>regex: ^[ -~]{0,9}$</li></td>
+</tr>
+<tr>
+<td>CANDIDATE ID NUMBER</td>
+<td>A/N-9</td>
+<td></td>
+<td>H98765431</td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 9</li><li>regex: ^[ -~]{0,9}$</li></td>
+</tr>
+<tr>
+<td>CANDIDATE LAST NAME</td>
+<td>A/N-30</td>
+<td>X (error)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>REQUIRED</li><li>type: string</li><li>min length: 0</li><li>max length: 30</li><li>regex: ^[ -~]{0,30}$</li></td>
+</tr>
+<tr>
+<td>CANDIDATE FIRST NAME</td>
+<td>A/N-20</td>
+<td>X (error)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>REQUIRED</li><li>type: string</li><li>min length: 0</li><li>max length: 20</li><li>regex: ^[ -~]{0,20}$</li></td>
+</tr>
+<tr>
+<td>CANDIDATE MIDDLE NAME</td>
+<td>A/N-20</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 20</li><li>regex: ^[ -~]{0,20}$</li></td>
+</tr>
+<tr>
+<td>CANDIDATE PREFIX</td>
+<td>A/N-10</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 10</li><li>regex: ^[ -~]{0,10}$</li></td>
+</tr>
+<tr>
+<td>CANDIDATE SUFFIX</td>
+<td>A/N-10</td>
+<td></td>
+<td></td>
+<td></td>
+<td>Edit: OFFICE</td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 10</li><li>regex: ^[ -~]{0,10}$</li></td>
+</tr>
+<tr>
+<td>CANDIDATE OFFICE</td>
+<td>A/N-1</td>
+<td></td>
+<td>H</td>
+<td>H,S,P</td>
+<td>Edit: ST</td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 1</li><li>regex: ^[ -~]{0,1}$</li></td>
+</tr>
+<tr>
+<td>CANDIDATE STATE</td>
+<td>A/N-2</td>
+<td></td>
+<td>FL</td>
+<td>AK,AL,...</td>
+<td></td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 2</li><li>regex: ^[ -~]{0,2}$</li></td>
+</tr>
+<tr>
+<td>CANDIDATE DISTRICT</td>
+<td>NUM-2</td>
+<td></td>
+<td>35</td>
+<td>01 ... 99</td>
+<td></td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 2</li><li>regex: ^\d{0,2}$</li></td>
+</tr>
+<tr>
+<td>SIGNER LAST NAME</td>
+<td>A/N-30</td>
+<td>X (error)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>REQUIRED</li><li>type: string</li><li>min length: 0</li><li>max length: 30</li><li>regex: ^[ -~]{0,30}$</li></td>
+</tr>
+<tr>
+<td>SIGNER FIRST NAME</td>
+<td>A/N-20</td>
+<td>X (error)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>REQUIRED</li><li>type: string</li><li>min length: 0</li><li>max length: 20</li><li>regex: ^[ -~]{0,20}$</li></td>
+</tr>
+<tr>
+<td>SIGNER MIDDLE NAME</td>
+<td>A/N-20</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 20</li><li>regex: ^[ -~]{0,20}$</li></td>
+</tr>
+<tr>
+<td>SIGNER PREFIX</td>
+<td>A/N-10</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 10</li><li>regex: ^[ -~]{0,10}$</li></td>
+</tr>
+<tr>
+<td>SIGNER SUFFIX</td>
+<td>A/N-10</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><ul><li>type: string</li><li>min length: 0</li><li>max length: 10</li><li>regex: ^[ -~]{0,10}$</li></td>
+</tr>
+<tr>
+<td>DATE SIGNED</td>
+<td>NUM-8</td>
+<td>X (error)</td>
+<td>20120820</td>
+<td>YYYYMMDD</td>
+<td></td>
+<td></td>
+<td><ul><li>REQUIRED</li><li>type: string</li><li>min length: 10</li><li>regex: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$</li></td>
+</tr>
+</table></body></html>
