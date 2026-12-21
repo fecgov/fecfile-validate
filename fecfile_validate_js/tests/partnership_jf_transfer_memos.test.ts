@@ -84,7 +84,7 @@ Deno.test({
 });
 
 Deno.test({
-  name: "PARTNERSHIP_JF_TRANSFER_MEMO should reject JF Memo prefix on Form 3 and accept it on Form 3X",
+  name: "PARTNERSHIP_JF_TRANSFER_MEMO should reject JF Memo prefix on both Form 3 and Form 3X",
   fn: async () => {
     const prefixedOnF3 = {
       ...perfectPartnershipMemo,
@@ -100,7 +100,7 @@ Deno.test({
       election_code: null,
     };
     const f3xResult = await validate(partnershipSchema, prefixedOnF3X);
-    assertEquals(f3xResult, []);
+    assertEquals(f3xResult.length > 0, true);
   },
 });
 
@@ -116,7 +116,7 @@ Deno.test({
       report_type: "F3X",
       election_code: null,
       contribution_purpose_descrip:
-        "JF Memo: Parent Committee (Partnership attributions do not meet itemization threshold)",
+        "Partnership attributions do not meet itemization threshold",
     };
     const f3xResult = await validate(partnershipSchema, missingOnF3X);
     assertEquals(f3xResult, []);
