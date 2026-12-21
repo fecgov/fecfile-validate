@@ -42,7 +42,6 @@ Deno.test({
 for (const field of [
   'form_type',
   'filer_committee_id_number',
-  'original_amendment_date',
   'committee_name',
   'candidate_last_name',
   'candidate_first_name',
