@@ -3,9 +3,9 @@ import { validate } from '../dist/index.js';
 import { schema as f6Schema } from '../dist/F6.js';
 
 const perfectForm_F6: Record<string, unknown> = {
-  form_type: 'F6N',
+  form_type: 'F6A',
   filer_committee_id_number: 'C00123456',
-  original_amendment_date: '20120729',
+  original_amendment_date: '2012-07-29',
   committee_name: 'Friends of Pat',
   street_1: '123 Sycamore St',
   street_2: '',
@@ -26,7 +26,7 @@ const perfectForm_F6: Record<string, unknown> = {
   signer_middle_name: 'A',
   signer_prefix: 'Ms.',
   signer_suffix: 'Jr.',
-  date_signed: '20120820',
+  date_signed: '2012-08-20',
 };
 
 Deno.test({
@@ -173,47 +173,55 @@ Deno.test({
   },
 });
 
-// Date fields
+// Date signed
 
-for (const field of ['original_amendment_date', 'date_signed']) {
-  Deno.test({
-    name: `${field} should allow 8 numeric characters`,
-    fn: async () => {
-      const result = await validate(f6Schema, {
-        ...perfectForm_F6,
-        [field]: '20120729',
-      });
+Deno.test({
+  name: "date_signed should not be ''",
+  fn: async () => {
+    const thisData = { ...perfectForm_F6, ...{ date_signed: "" } };
+    const result = await validate(f6Schema, thisData);
+    assertEquals(result[0].path, "date_signed");
+    assertEquals(result[0].keyword, "minLength");
+    assertEquals(result[0].message, "must NOT have fewer than 10 characters");
+  },
+});
 
-      assertEquals(result, []);
-    },
-  });
+Deno.test({
+  name: "date_signed is required",
+  fn: async () => {
+    const thisData = { ...perfectForm_F6 };
+    delete thisData.date_signed;
+    const result = await validate(f6Schema, thisData);
+    assertEquals(result[0].keyword, "required");
+    assertEquals(result[0].path, "date_signed");
+    assertEquals(result[0].params.missingProperty, "date_signed");
+  },
+});
 
-  Deno.test({
-    name: `${field} should not allow non-numeric characters`,
-    fn: async () => {
-      const result = await validate(f6Schema, {
-        ...perfectForm_F6,
-        [field]: '20120ABC',
-      });
+// Original amendment date
 
-      assertEquals(result[0].path, field);
-      assertEquals(result[0].keyword, 'pattern');
-    },
-  });
+Deno.test({
+  name: "F6A original_amendment_date should not be ''",
+  fn: async () => {
+    const thisData = { ...perfectForm_F6, ...{ original_amendment_date: "" } };
+    const result = await validate(f6Schema, thisData);
+    assertEquals(result[0].path, "original_amendment_date");
+    assertEquals(result[0].keyword, "minLength");
+    assertEquals(result[0].message, "must NOT have fewer than 10 characters");
+  },
+});
 
-  Deno.test({
-    name: `${field} should not exceed 8 characters`,
-    fn: async () => {
-      const result = await validate(f6Schema, {
-        ...perfectForm_F6,
-        [field]: '201207291',
-      });
-
-      assertEquals(result[0].path, field);
-      assertEquals(result[0].keyword, 'maxLength');
-    },
-  });
-}
+Deno.test({
+  name: "F6A original_amendment_date is required",
+  fn: async () => {
+    const thisData = { ...perfectForm_F6 };
+    delete thisData.date_signed;
+    const result = await validate(f6Schema, thisData);
+    assertEquals(result[0].keyword, "required");
+    assertEquals(result[0].path, "date_signed");
+    assertEquals(result[0].params.missingProperty, "date_signed");
+  },
+});
 
 // Candidate district
 
