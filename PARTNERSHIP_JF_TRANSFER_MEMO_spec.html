@@ -213,11 +213,11 @@ with the F3L</td>
 <td>CONTRIBUTION PURPOSE DESCRIPTION</td>
 <td>A/N-100</td>
 <td>X (error)</td>
-<td>JF Memo: XX</td>
+<td>See Partnership Attribution(s) below</td>
 <td></td>
-<td>JF Memo: XX (If transaction has no associated Partnership memos, "Partnership attributions do not meet itemization threshold". If transaction has associated Partnership memos, "See Partnership Attribution below"), where XX is auto-populated with name of committee entered in parent transaction JF_TRAN COL SEQ 8</td>
+<td>If transaction has associated itemized Partnership memos, "See Partnership Attribution(s) below". Otherwise, "Partnership attributions do not meet itemization threshold"</td>
 <td></td>
-<td><ul><li>CONTRIBUTION_PURPOSE_DESCRIP must be one of ['See Partnership Attribution(s) below', 'Partnership attributions do not meet itemization threshold'] if REPORT_TYPE equals F3</li><li>REQUIRED</li><li>type: string</li><li>min length: 1</li><li>max length: 100</li><li>regex: ^(See Partnership Attribution\(s\) below|Partnership attributions do not meet itemization threshold|JF Memo: [ -~]{0,30} \(Partnership attributions do not meet itemization threshold\)|JF Memo: [ -~]{0,52} \(See Partnership Attribution\(s\) below\))$</li></td>
+<td><ul><li>REQUIRED</li><li>type: string</li><li>must be one of: ['See Partnership Attribution(s) below', 'Partnership attributions do not meet itemization threshold']</li></td>
 </tr>
 <tr>
 <td>MEMO CODE</td>
