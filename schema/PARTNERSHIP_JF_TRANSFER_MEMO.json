@@ -413,15 +413,16 @@
             "title": "CONTRIBUTION PURPOSE DESCRIPTION",
             "description": "",
             "type": "string",
-            "minLength": 1,
-            "maxLength": 100,
-            "pattern": "^(See Partnership Attribution\\(s\\) below|Partnership attributions do not meet itemization threshold|JF Memo: [ -~]{0,30} \\(Partnership attributions do not meet itemization threshold\\)|JF Memo: [ -~]{0,52} \\(See Partnership Attribution\\(s\\) below\\))$",
+            "enum": [
+                "See Partnership Attribution(s) below",
+                "Partnership attributions do not meet itemization threshold"
+            ],
             "fec_spec": {
                 "FIELD_DESCRIPTION": "CONTRIBUTION PURPOSE DESCRIPTION",
                 "TYPE": "A/N-100",
                 "REQUIRED": "X (error)",
-                "SAMPLE_DATA": "JF Memo: XX",
-                "RULE_REFERENCE": "JF Memo: XX (If transaction has no associated Partnership memos, \"Partnership attributions do not meet itemization threshold\". If transaction has associated Partnership memos, \"See Partnership Attribution below\"), where XX is auto-populated with name of committee entered in parent transaction JF_TRAN COL SEQ 8"
+                "SAMPLE_DATA": "See Partnership Attribution(s) below",
+                "RULE_REFERENCE": "If transaction has associated itemized Partnership memos, \"See Partnership Attribution(s) below\". Otherwise, \"Partnership attributions do not meet itemization threshold\""
             }
         },
         "memo_code": {
@@ -501,12 +502,6 @@
                 "properties": {
                     "election_code": {
                         "type": "string"
-                    },
-                    "contribution_purpose_descrip": {
-                        "enum": [
-                            "See Partnership Attribution(s) below",
-                            "Partnership attributions do not meet itemization threshold"
-                        ]
                     }
                 }
             }
