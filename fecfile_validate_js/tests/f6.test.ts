@@ -21,11 +21,11 @@ const perfectForm_F6: Record<string, unknown> = {
   candidate_office: 'H',
   candidate_state: 'FL',
   candidate_district: '35',
-  signer_last_name: 'Doe',
-  signer_first_name: 'Jane',
-  signer_middle_name: 'A',
-  signer_prefix: 'Ms.',
-  signer_suffix: 'Jr.',
+  treasurer_last_name: 'Doe',
+  treasurer_first_name: 'Jane',
+  treasurer_middle_name: 'A',
+  treasurer_prefix: 'Ms.',
+  treasurer_suffix: 'Jr.',
   date_signed: '2012-08-20',
 };
 
@@ -45,8 +45,8 @@ for (const field of [
   'committee_name',
   'candidate_last_name',
   'candidate_first_name',
-  'signer_last_name',
-  'signer_first_name',
+  'treasurer_last_name',
+  'treasurer_first_name',
   'date_signed',
 ]) {
   Deno.test({
@@ -268,11 +268,11 @@ const fieldMaxLengths: Record<string, number> = {
   candidate_suffix: 10,
   candidate_office: 1,
   candidate_state: 2,
-  signer_last_name: 30,
-  signer_first_name: 20,
-  signer_middle_name: 20,
-  signer_prefix: 10,
-  signer_suffix: 10,
+  treasurer_last_name: 30,
+  treasurer_first_name: 20,
+  treasurer_middle_name: 20,
+  treasurer_prefix: 10,
+  treasurer_suffix: 10,
 };
 
 for (const [field, maxLength] of Object.entries(fieldMaxLengths)) {
