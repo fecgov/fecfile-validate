@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft-07/schema#",
   "$id": "https://github.com/fecgov/fecfile-validate/blob/main/schema/UNREGISTERED_REFUNDS.json",
   "version": "8.3.0.1",
-  "title": "FEC Refund of Unregistered Receipt from Organization  (Line 28A), Refund of Unregistered Receipt from Organization - Void (Line 28a)",
-  "description": "SCHEDULE B - Refund of Unregistered Receipt from Organization  (Line 28A), Refund of Unregistered Receipt from Organization - Void (Line 28a)",
+  "title": "FEC Refund of Receipt from Unregistered Organization (Line 20A/28A), Refund of Receipt from Unregistered Organization - Void (Line 20A/28A)",
+  "description": "SCHEDULE B - Refund of Receipt from Unregistered Organization (Line 20A/28A), Refund of Receipt from Unregistered Organization - Void (Line 20A/28A)",
   "type": "object",
   "required": [
     "form_type",
@@ -41,7 +41,10 @@
     "form_type": {
       "title": "FORM TYPE",
       "description": "",
-      "const": "SB28A",
+      "enum": [
+        "SB20A",
+        "SB28A"
+      ],
       "examples": [
         "SB28A"
       ],
@@ -50,8 +53,8 @@
         "TYPE": "A/N-8",
         "REQUIRED": "X (error)",
         "SAMPLE_DATA": "SB28A",
-        "VALUE_REFERENCE": "SB28A",
-        "RULE_REFERENCE": "SB28A Only",
+        "VALUE_REFERENCE": "SB20A | SB28A",
+        "RULE_REFERENCE": "SB20A for Form 3, SB28A for Form 3X/3P",
         "FIELD_FORM_ASSOCIATION": "F3 | F3X | F3P | F3L"
       }
     },
@@ -301,6 +304,49 @@
         "FIELD_FORM_ASSOCIATION": "F3 | F3X | F3P | F3L"
       }
     },
+    "election_code": {
+      "title": "ELECTION CODE",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 5,
+      "pattern": "^[GPRSCEO]\\d{4}$",
+      "examples": [
+        "P2012"
+      ],
+      "fec_spec": {
+        "FIELD_DESCRIPTION": "ELECTION CODE",
+        "TYPE": "A/N-5",
+        "REQUIRED": "X (conditional error)",
+        "SAMPLE_DATA": "P2012",
+        "VALUE_REFERENCE": "G,P,O[YYYY]",
+        "RULE_REFERENCE": "Values: [G|P|R|S|C|E|O]+Year{YYYY}. Required for Form 3",
+        "FIELD_FORM_ASSOCIATION": "F3 | F3P"
+      }
+    },
+    "election_other_description": {
+      "title": "ELECTION OTHER DESCRIPTION",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 0,
+      "maxLength": 20,
+      "pattern": "^[ -~]{0,20}$",
+      "fec_spec": {
+        "FIELD_DESCRIPTION": "ELECTION OTHER DESCRIPTION",
+        "TYPE": "A/N-20",
+        "REQUIRED": "X (conditional error)",
+        "SAMPLE_DATA": null,
+        "VALUE_REFERENCE": null,
+        "RULE_REFERENCE": "Req if Item Election Code = O",
+        "FIELD_FORM_ASSOCIATION": "F3 | F3P"
+      }
+    },
     "expenditure_date": {
       "title": "EXPENDITURE DATE",
       "description": "",
@@ -478,6 +524,77 @@
     {
       "if": {
         "properties": {
+          "report_type": {
+            "const": "F3"
+          }
+        },
+        "required": [
+          "report_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "election_code"
+        ],
+        "properties": {
+          "election_code": {
+            "type": "string"
+          },
+          "form_type": {
+            "const": "SB20A"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "report_type": {
+            "enum": [
+              "F3X",
+              "F3P"
+            ]
+          }
+        },
+        "required": [
+          "report_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "form_type": {
+            "const": "SB28A"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "election_code": {
+            "pattern": "^O\\d{4}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "election_code"
+        ]
+      },
+      "then": {
+        "required": [
+          "election_other_description"
+        ],
+        "properties": {
+          "election_other_description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
           "transaction_type_identifier": {
             "const": "REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID"
           }
@@ -487,10 +604,17 @@
         ]
       },
       "then": {
+        "required": [
+          "expenditure_purpose_descrip"
+        ],
         "properties": {
           "expenditure_amount": {
             "type": "number",
             "exclusiveMaximum": 0
+          },
+          "expenditure_purpose_descrip": {
+            "type": "string",
+            "const": "Void"
           }
         }
       }
