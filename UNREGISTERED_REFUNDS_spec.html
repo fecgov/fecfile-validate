@@ -23,10 +23,10 @@
 <td>A/N-8</td>
 <td>X (error)</td>
 <td>SB28A</td>
-<td>SB28A</td>
-<td>SB28A Only</td>
+<td>SB20A | SB28A</td>
+<td>SB20A for Form 3, SB28A for Form 3X/3P</td>
 <td>F3 | F3X | F3P | F3L</td>
-<td><ul><li>REQUIRED</li><li>must equal: SB28A</li></td>
+<td><ul><li>FORM_TYPE = 'SB20A' if REPORT_TYPE equals F3</li><li>FORM_TYPE = 'SB28A' if REPORT_TYPE one of ['F3X', 'F3P']</li><li>REQUIRED</li><li>must be one of: ['SB20A', 'SB28A']</li></td>
 </tr>
 <tr>
 <td>FILER COMMITTEE ID NUMBER</td>
@@ -150,6 +150,26 @@ with the F3L</td>
 <td><ul><li>REQUIRED</li><li>type: string</li><li>min length: 1</li><li>max length: 9</li><li>regex: ^[ -~]{0,9}$</li></td>
 </tr>
 <tr>
+<td>ELECTION CODE</td>
+<td>A/N-5</td>
+<td>X (conditional error)</td>
+<td>P2012</td>
+<td>G,P,O[YYYY]</td>
+<td>Values: [G|P|R|S|C|E|O]+Year{YYYY}. Required for Form 3</td>
+<td>F3 | F3P</td>
+<td><ul><li>REQUIRED if REPORT_TYPE equals F3</li><li>type: ['string', 'null']</li><li>min length: 1</li><li>max length: 5</li><li>regex: ^[GPRSCEO]\d{4}$</li></td>
+</tr>
+<tr>
+<td>ELECTION OTHER DESCRIPTION</td>
+<td>A/N-20</td>
+<td>X (conditional error)</td>
+<td></td>
+<td></td>
+<td>Req if Item Election Code = O</td>
+<td>F3 | F3P</td>
+<td><ul><li>REQUIRED if ELECTION_CODE matches regex: ^O\d{4}$</li><li>type: ['string', 'null']</li><li>min length: 0</li><li>max length: 20</li><li>regex: ^[ -~]{0,20}$</li></td>
+</tr>
+<tr>
 <td>EXPENDITURE DATE</td>
 <td>NUM-8</td>
 <td>X (error)</td>
@@ -187,7 +207,7 @@ with the F3L</td>
 <td></td>
 <td></td>
 <td>F3 | F3X | F3P</td>
-<td><ul><li>type: ['string', 'null']</li><li>min length: 0</li><li>max length: 100</li><li>regex: ^[ -~]{0,100}$</li></td>
+<td><ul><li>REQUIRED if TRANSACTION_TYPE_IDENTIFIER equals REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID</li><li>EXPENDITURE_PURPOSE_DESCRIP = 'Void' if TRANSACTION_TYPE_IDENTIFIER equals REFUND_RECEIPT_FROM_UNREGISTERED_ORGANIZATION_VOID</li><li>type: ['string', 'null']</li><li>min length: 0</li><li>max length: 100</li><li>regex: ^[ -~]{0,100}$</li></td>
 </tr>
 <tr>
 <td>CATEGORY CODE</td>
