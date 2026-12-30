@@ -11,8 +11,8 @@
     "committee_name",
     "candidate_last_name",
     "candidate_first_name",
-    "signer_last_name",
-    "signer_first_name",
+    "treasurer_last_name",
+    "treasurer_first_name",
     "date_signed"
   ],
   "fec_recommended": ["street_1", "city", "state", "zip"],
@@ -352,91 +352,96 @@
         "FIELD_FORM_ASSOCIATION": null
       }
     },
-    "signer_last_name": {
-      "title": "SIGNER LAST NAME",
+    "treasurer_last_name": {
+      "title": "TREASURER LAST NAME",
       "description": "",
       "type": "string",
-      "minLength": 0,
+      "minLength": 1,
       "maxLength": 30,
       "pattern": "^[ -~]{0,30}$",
+      "examples": ["Smith"],
       "fec_spec": {
         "COL_SEQ": 19,
-        "FIELD_DESCRIPTION": "SIGNER LAST NAME",
+        "FIELD_DESCRIPTION": "TREASURER LAST NAME",
         "TYPE": "A/N-30",
         "REQUIRED": "X (error)",
-        "SAMPLE_DATA": null,
+        "SAMPLE_DATA": "Smith",
         "VALUE_REFERENCE": null,
         "RULE_REFERENCE": null,
         "FIELD_FORM_ASSOCIATION": null
       }
     },
-    "signer_first_name": {
-      "title": "SIGNER FIRST NAME",
+    "treasurer_first_name": {
+      "title": "TREASURER FIRST NAME",
       "description": "",
       "type": "string",
-      "minLength": 0,
+      "minLength": 1,
       "maxLength": 20,
       "pattern": "^[ -~]{0,20}$",
+      "examples": ["Patrick"],
       "fec_spec": {
         "COL_SEQ": 20,
-        "FIELD_DESCRIPTION": "SIGNER FIRST NAME",
+        "FIELD_DESCRIPTION": "TREASURER FIRST NAME",
         "TYPE": "A/N-20",
         "REQUIRED": "X (error)",
-        "SAMPLE_DATA": null,
+        "SAMPLE_DATA": "Patrick",
         "VALUE_REFERENCE": null,
         "RULE_REFERENCE": null,
         "FIELD_FORM_ASSOCIATION": null
       }
     },
-    "signer_middle_name": {
-      "title": "SIGNER MIDDLE NAME",
+    "treasurer_middle_name": {
+      "title": "TREASURER MIDDLE NAME",
       "description": "",
-      "type": "string",
+      "type": ["string", "null"],
       "minLength": 0,
       "maxLength": 20,
       "pattern": "^[ -~]{0,20}$",
+      "examples": ["Thomas"],
       "fec_spec": {
         "COL_SEQ": 21,
-        "FIELD_DESCRIPTION": "SIGNER MIDDLE NAME",
+        "FIELD_DESCRIPTION": "TREASURER MIDDLE NAME",
         "TYPE": "A/N-20",
         "REQUIRED": null,
-        "SAMPLE_DATA": null,
+        "SAMPLE_DATA": "Thomas",
         "VALUE_REFERENCE": null,
         "RULE_REFERENCE": null,
         "FIELD_FORM_ASSOCIATION": null
       }
     },
-    "signer_prefix": {
-      "title": "SIGNER PREFIX",
+    "treasurer_prefix": {
+      "title": "TREASURER PREFIX",
       "description": "",
-      "type": "string",
+      "type": ["string", "null"],
       "minLength": 0,
       "maxLength": 10,
       "pattern": "^[ -~]{0,10}$",
+      "examples": ["Mr."],
       "fec_spec": {
         "COL_SEQ": 22,
-        "FIELD_DESCRIPTION": "SIGNER PREFIX",
+        "FIELD_DESCRIPTION": "TREASURER PREFIX",
         "TYPE": "A/N-10",
         "REQUIRED": null,
-        "SAMPLE_DATA": null,
+        "SAMPLE_DATA": "Mr.",
         "VALUE_REFERENCE": null,
         "RULE_REFERENCE": null,
         "FIELD_FORM_ASSOCIATION": null
       }
     },
-    "signer_suffix": {
-      "title": "SIGNER SUFFIX",
+    "treasurer_suffix": {
+      "title": "TREASURER SUFFIX",
       "description": "",
-      "type": "string",
+      "type": ["string", "null"],
       "minLength": 0,
       "maxLength": 10,
       "pattern": "^[ -~]{0,10}$",
+      "examples": ["Jr."],
       "fec_spec": {
         "COL_SEQ": 23,
-        "FIELD_DESCRIPTION": "SIGNER SUFFIX",
+        "FIELD_DESCRIPTION": "TREASURER SUFFIX",
         "TYPE": "A/N-10",
         "REQUIRED": null,
-        "SAMPLE_DATA": null,
+        "SAMPLE_DATA": "Jr.",
         "VALUE_REFERENCE": null,
         "RULE_REFERENCE": null,
         "FIELD_FORM_ASSOCIATION": null
