@@ -23,10 +23,10 @@
 <td>A/N-8</td>
 <td>X (error)</td>
 <td>SB28B</td>
-<td>[ SB28B | SB28C ]</td>
-<td>If Transaction Type = REFUND_PARTY_CONTRIBUTION or REFUND_PARTY_CONTRIBUTION_VOID Then Form Type is SB28B.  If Transaction Type = REFUND_PAC_CONTRIBUTION or REFUND_PAC_CONTRIBUTION_VOID Then Form Type is SB28C</td>
+<td>[ SB20B | SB20C | SB28B | SB28C ]</td>
+<td>If Transaction Type = REFUND_PARTY_CONTRIBUTION or REFUND_PARTY_CONTRIBUTION_VOID Then Form Type is SB28B (F3X/F3P) or SB20B (F3). If Transaction Type = REFUND_PAC_CONTRIBUTION or REFUND_PAC_CONTRIBUTION_VOID Then Form Type is SB28C (F3X/F3P) or SB20C (F3)</td>
 <td>F3 | F3X | F3P | F3L</td>
-<td><ul><li>FORM_TYPE = 'SB28B' if TRANSACTION_TYPE_IDENTIFIER one of ['REFUND_PARTY_CONTRIBUTION', 'REFUND_PARTY_CONTRIBUTION_VOID']</li><li>FORM_TYPE = 'SB28C' if TRANSACTION_TYPE_IDENTIFIER one of ['REFUND_PAC_CONTRIBUTION', 'REFUND_PAC_CONTRIBUTION_VOID']</li><li>REQUIRED</li><li>must be one of: ['SB28B', 'SB28C']</li></td>
+<td><ul><li>FORM_TYPE = 'SB28B' if TRANSACTION_TYPE_IDENTIFIER one of ['REFUND_PARTY_CONTRIBUTION', 'REFUND_PARTY_CONTRIBUTION_VOID'] & REPORT_TYPE one of ['F3X', 'F3P']</li><li>FORM_TYPE = 'SB20B' if TRANSACTION_TYPE_IDENTIFIER one of ['REFUND_PARTY_CONTRIBUTION', 'REFUND_PARTY_CONTRIBUTION_VOID'] & REPORT_TYPE equals F3</li><li>FORM_TYPE = 'SB28C' if TRANSACTION_TYPE_IDENTIFIER one of ['REFUND_PAC_CONTRIBUTION', 'REFUND_PAC_CONTRIBUTION_VOID'] & REPORT_TYPE one of ['F3X', 'F3P']</li><li>FORM_TYPE = 'SB20C' if TRANSACTION_TYPE_IDENTIFIER one of ['REFUND_PAC_CONTRIBUTION', 'REFUND_PAC_CONTRIBUTION_VOID'] & REPORT_TYPE equals F3</li><li>REQUIRED</li><li>must be one of: ['SB20B', 'SB20C', 'SB28B', 'SB28C']</li></td>
 </tr>
 <tr>
 <td>FILER COMMITTEE ID NUMBER</td>
@@ -149,6 +149,26 @@
 <td><ul><li>REQUIRED</li><li>type: string</li><li>min length: 1</li><li>max length: 9</li><li>regex: ^[ -~]{0,9}$</li></td>
 </tr>
 <tr>
+<td>ELECTION CODE</td>
+<td>A/N-5</td>
+<td>X (conditional error)</td>
+<td>P2012</td>
+<td>G,P,O[YYYY]</td>
+<td>Values: [G|P|R|S|C|E|O]+Year{YYYY}. Required for Form 3</td>
+<td>F3 | F3P</td>
+<td><ul><li>REQUIRED if REPORT_TYPE equals F3</li><li>type: ['string', 'null']</li><li>min length: 1</li><li>max length: 5</li><li>regex: ^[GPRSCEO]\d{4}$</li></td>
+</tr>
+<tr>
+<td>ELECTION OTHER DESCRIPTION</td>
+<td>A/N-20</td>
+<td>X (conditional error)</td>
+<td></td>
+<td></td>
+<td>Req if Item Election Code = O</td>
+<td>F3 | F3P</td>
+<td><ul><li>REQUIRED if ELECTION_CODE matches regex: ^O\d{4}$</li><li>type: ['string', 'null']</li><li>min length: 0</li><li>max length: 20</li><li>regex: ^[ -~]{0,20}$</li></td>
+</tr>
+<tr>
 <td>EXPENDITURE DATE</td>
 <td>NUM-8</td>
 <td>X (error)</td>
@@ -186,7 +206,7 @@
 <td></td>
 <td></td>
 <td></td>
-<td><ul><li>type: ['string', 'null']</li><li>min length: 1</li><li>max length: 100</li><li>regex: ^[ -~]{0,100}$</li></td>
+<td><ul><li>REQUIRED if TRANSACTION_TYPE_IDENTIFIER one of ['REFUND_PARTY_CONTRIBUTION_VOID', 'REFUND_PAC_CONTRIBUTION_VOID']</li><li>EXPENDITURE_PURPOSE_DESCRIP = 'Void' if TRANSACTION_TYPE_IDENTIFIER one of ['REFUND_PARTY_CONTRIBUTION_VOID', 'REFUND_PAC_CONTRIBUTION_VOID']</li><li>type: ['string', 'null']</li><li>min length: 1</li><li>max length: 100</li><li>regex: ^[ -~]{0,100}$</li></td>
 </tr>
 <tr>
 <td>CATEGORY CODE</td>
